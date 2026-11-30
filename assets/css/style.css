@@ -738,3 +738,35 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 400; line
   .sec-title.anim h2::after { transform: scaleX(1); }
 }
 @media (max-width: 860px) { .nav a::before { display: none; } }
+
+/* ================= Сливане между цветовете ================= */
+
+:root { --radius: 8px; }
+
+/* Светлите секции излизат от и се връщат към основния фон, без ръб */
+.bone { background: linear-gradient(180deg, var(--paper) 0, var(--bone) 180px, var(--bone) calc(100% - 180px), var(--paper) 100%); }
+.gold { background: linear-gradient(180deg, var(--paper) 0, #f6eedc 200px, #f1e5cb 100%); }
+.intro { background: radial-gradient(ellipse 45% 70% at 88% 35%, rgba(207, 167, 90, 0.14), transparent 70%), var(--paper); }
+
+/* Тъмните секции се преливат от съседния цвят в синьото и обратно */
+.blend { --from: var(--paper); --to: var(--paper); --fh: 240px; }
+.blend::before, .blend::after {
+  content: ""; position: absolute; left: 0; right: 0; height: var(--fh); opacity: 1; pointer-events: none; z-index: 0;
+}
+.blend::before { top: 0; bottom: auto; background: linear-gradient(in oklab 180deg, color-mix(in oklab, var(--from) 100%, transparent) 0%, color-mix(in oklab, var(--from) 86%, transparent) 12%, color-mix(in oklab, var(--from) 64%, transparent) 26%, color-mix(in oklab, var(--from) 40%, transparent) 42%, color-mix(in oklab, var(--from) 21%, transparent) 58%, color-mix(in oklab, var(--from) 8%, transparent) 74%, color-mix(in oklab, var(--from) 2%, transparent) 88%, color-mix(in oklab, var(--from) 0%, transparent) 100%); }
+.blend::after { bottom: 0; top: auto; background: linear-gradient(in oklab 0deg, color-mix(in oklab, var(--to) 100%, transparent) 0%, color-mix(in oklab, var(--to) 86%, transparent) 12%, color-mix(in oklab, var(--to) 64%, transparent) 26%, color-mix(in oklab, var(--to) 40%, transparent) 42%, color-mix(in oklab, var(--to) 21%, transparent) 58%, color-mix(in oklab, var(--to) 8%, transparent) 74%, color-mix(in oklab, var(--to) 2%, transparent) 88%, color-mix(in oklab, var(--to) 0%, transparent) 100%); }
+.blend > .wrap { position: relative; z-index: 1; }
+.section.blend { padding-top: calc(clamp(80px, 10vw, 140px) + 130px); padding-bottom: calc(clamp(80px, 10vw, 140px) + 130px); }
+.page-hero.blend { padding-top: calc(clamp(64px, 9vw, 120px) + 90px); padding-bottom: calc(clamp(56px, 7vw, 96px) + 110px); }
+
+/* Формата за запитване стъпва на границата между отзива и тъмната секция */
+#zapitvane { z-index: 1; }
+@media (min-width: 901px) {
+  #zapitvane .form { margin-top: -320px; }
+}
+.dark .form { box-shadow: 0 40px 80px rgba(8, 15, 25, 0.35), 0 0 0 1px rgba(207, 167, 90, 0.25); }
+
+/* Цветен блок със заоблени ъгли вътре в светла секция */
+.help { border-radius: 20px; }
+.form, .need, .steps li, .kind, .compare > div, .dtable { border-radius: 14px; }
+.need figure { border-radius: 0; }
