@@ -748,21 +748,27 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 400; line
 .gold { background: linear-gradient(180deg, var(--paper) 0, #f6eedc 200px, #f1e5cb 100%); }
 .intro { background: radial-gradient(ellipse 45% 70% at 88% 35%, rgba(207, 167, 90, 0.14), transparent 70%), var(--paper); }
 
-/* Тъмните секции се преливат от съседния цвят в синьото и обратно */
-.blend { --from: var(--paper); --to: var(--paper); --fh: 240px; }
-.blend::before, .blend::after {
-  content: ""; position: absolute; left: 0; right: 0; height: var(--fh); opacity: 1; pointer-events: none; z-index: 0;
+/* Тъмните секции: мек ръб вместо мъгла. Отвън лека сянка към синьото,
+   отвътре синьото започва с малко от цвета на съседа. */
+.blend { --from: var(--paper); --to: var(--paper); z-index: 1;
+  background:
+    linear-gradient(in oklab 180deg, color-mix(in oklab, var(--from) 16%, transparent), transparent 140px),
+    linear-gradient(in oklab 0deg, color-mix(in oklab, var(--to) 10%, transparent), transparent 140px),
+    var(--grad-dark);
 }
-.blend::before { top: 0; bottom: auto; background: linear-gradient(in oklab 180deg, color-mix(in oklab, var(--from) 100%, transparent) 0%, color-mix(in oklab, var(--from) 86%, transparent) 12%, color-mix(in oklab, var(--from) 64%, transparent) 26%, color-mix(in oklab, var(--from) 40%, transparent) 42%, color-mix(in oklab, var(--from) 21%, transparent) 58%, color-mix(in oklab, var(--from) 8%, transparent) 74%, color-mix(in oklab, var(--from) 2%, transparent) 88%, color-mix(in oklab, var(--from) 0%, transparent) 100%); }
-.blend::after { bottom: 0; top: auto; background: linear-gradient(in oklab 0deg, color-mix(in oklab, var(--to) 100%, transparent) 0%, color-mix(in oklab, var(--to) 86%, transparent) 12%, color-mix(in oklab, var(--to) 64%, transparent) 26%, color-mix(in oklab, var(--to) 40%, transparent) 42%, color-mix(in oklab, var(--to) 21%, transparent) 58%, color-mix(in oklab, var(--to) 8%, transparent) 74%, color-mix(in oklab, var(--to) 2%, transparent) 88%, color-mix(in oklab, var(--to) 0%, transparent) 100%); }
+.blend::before, .blend::after { content: ""; position: absolute; left: 0; right: 0; height: 120px; opacity: 1; pointer-events: none; }
+.blend::before { top: -120px; bottom: auto; background: linear-gradient(in oklab 180deg, transparent, rgba(20, 31, 53, 0.07)); }
+.blend::after { bottom: -120px; top: auto; background: linear-gradient(in oklab 0deg, transparent, rgba(20, 31, 53, 0.07)); }
 .blend > .wrap { position: relative; z-index: 1; }
-.section.blend { padding-top: calc(clamp(80px, 10vw, 140px) + 130px); padding-bottom: calc(clamp(80px, 10vw, 140px) + 130px); }
-.page-hero.blend { padding-top: calc(clamp(64px, 9vw, 120px) + 90px); padding-bottom: calc(clamp(56px, 7vw, 96px) + 110px); }
+.section.blend { padding-top: calc(clamp(80px, 10vw, 140px) + 20px); padding-bottom: calc(clamp(80px, 10vw, 140px) + 20px); }
+.page-hero.blend { padding-top: clamp(64px, 9vw, 120px); padding-bottom: clamp(56px, 7vw, 96px); }
+.page-hero.blend::before { display: none; }
+#zapitvane.blend::after, .blend[style*="--to:#080f19"]::after { display: none; }
 
 /* Формата за запитване стъпва на границата между отзива и тъмната секция */
 #zapitvane { z-index: 1; }
 @media (min-width: 901px) {
-  #zapitvane .form { margin-top: -320px; }
+  #zapitvane .form { margin-top: -200px; }
 }
 .dark .form { box-shadow: 0 40px 80px rgba(8, 15, 25, 0.35), 0 0 0 1px rgba(207, 167, 90, 0.25); }
 
