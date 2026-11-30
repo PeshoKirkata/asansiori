@@ -189,6 +189,46 @@
     row.addEventListener("touchend", function () { row.classList.remove("touch"); });
   });
 
+  // Появяване при скрол: маркира елементите и им дава поредност за закъснението
+  var ANIM = ".sec-title, .need, .work, .models-big, .steps li, .choose > div, .choose-note, .quote, .ask > div, .ask .form, " +
+    ".kind, .viewer, .mat-head, .swatch, .dtable, .note, .help, .project-card, .partner, .trio > div, .proof > *, " +
+    ".split > *, .facts, .contact-item";
+  var animEls = document.querySelectorAll(ANIM);
+  if (animEls.length && "IntersectionObserver" in window && !reduceMotion) {
+    animEls.forEach(function (el) {
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.matches(ANIM); });
+      el.style.setProperty("--i", Math.min(sibs.indexOf(el), 5));
+      el.classList.add("anim");
+    });
+    var ao = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); ao.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    animEls.forEach(function (el) { ao.observe(el); });
+  }
+
+  // Броячи: 0 → 418, когато числото се покаже на екрана
+  var counters = document.querySelectorAll("[data-count]");
+  if (counters.length && "IntersectionObserver" in window && !reduceMotion) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        co.unobserve(e.target);
+        var el = e.target, end = +el.getAttribute("data-count"), t0 = null;
+        var step = function (ts) {
+          if (!t0) t0 = ts;
+          var k = Math.min((ts - t0) / 1400, 1);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        el.textContent = "0";
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { co.observe(el); });
+  }
+
   // Мобилният бутон за обаждане се показва след първия екран
   var fab = document.querySelector(".call-fab");
   if (fab) {
